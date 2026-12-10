@@ -35,8 +35,8 @@ public class Pathfinder : MonoBehaviour
             openSet.Remove(currentNode);
             closedSet.Add(currentNode);
 
-            // Pintem de VERMELL els nodes ja avaluats (closedSet)
-            if (currentNode != startNode && currentNode != targetNode)
+            // Pintem de VERMELL els nodes ja avaluats (només si no són inici, destí ni fang)
+            if (currentNode != startNode && currentNode != targetNode && currentNode.terrainPenalty == 0)
                 currentNode.SetColor(Color.red);
 
             // Hem arribat al destí?

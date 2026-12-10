@@ -75,7 +75,7 @@ public class GridManager : MonoBehaviour
                 else
                 {
                     // TASCA 2: Aquí pots alternar terrainPenalty entre 0 (carretera) i 25 (fang)
-                    // Exemple: clickedNode.terrainPenalty = (clickedNode.terrainPenalty == 0) ? 25 : 0;
+                    clickedNode.terrainPenalty = (clickedNode.terrainPenalty == 0) ? 25 : 0;
                 }
                 UpdatePath();
             }
@@ -99,8 +99,8 @@ public class GridManager : MonoBehaviour
                 Node n = grid[x, y];
                 if (!n.isWalkable)
                     n.SetColor(Color.black); // Mur
-                // else if (n.terrainPenalty > 0)
-                //     n.SetColor(new Color(0.55f, 0.35f, 0.15f)); // Marró (Fang)
+                else if (n.terrainPenalty > 0)
+                    n.SetColor(new Color(0.55f, 0.35f, 0.15f)); // Marró (Fang)
                 else
                     n.SetColor(Color.white); // Carretera normal
             }
